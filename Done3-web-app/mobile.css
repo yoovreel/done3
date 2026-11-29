@@ -312,3 +312,5 @@ body.web #bottom .magic-plus { -webkit-user-select: none; user-select: none; -we
   body.web .hdr .sr-actions { margin-left: 0 !important; padding-left: 0; }
   body.web .tagbar { scrollbar-width: none; } body.web .tagbar::-webkit-scrollbar { display: none; }
 }
+/* reminder banner inside the app: below the clock and battery, full width */
+@media (max-width: 760px) { body.web #remBar { top: calc(env(safe-area-inset-top) + 8px); left: 12px; right: 12px; width: auto; border-radius: 16px; padding: 10px; } }
