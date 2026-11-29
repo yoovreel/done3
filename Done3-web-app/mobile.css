@@ -300,3 +300,15 @@ body.web #bottom .magic-plus { -webkit-user-select: none; user-select: none; -we
 @media (max-width: 760px) { body.web .sync-line { font-size: 13px; padding: 8px 16px; display: flex; align-items: center; gap: 6px; }
   body.web .sync-line:not(.err)::after { content: "↻"; font-size: 14px; color: var(--accent); }
   body.web .sync-line:active { opacity: .6; } }
+
+/* QA fixes */
+@media (max-width: 760px) {
+  /* a notice never covers the editor, a picker or a menu: it moves to the top while one is open */
+  body.web:has(.task.open) #toast, body.web:has(.popover) #toast, body.web:has(.modal) #toast, body.web:has(.ctx) #toast { top: calc(env(safe-area-inset-top) + 8px); bottom: auto; }
+  /* long notices wrap instead of being cut off */
+  body.web #toast { white-space: normal; line-height: 1.3; text-align: left; width: max-content; min-width: min(300px, calc(100vw - 32px)); justify-content: space-between; }
+  body.web #toast > span, body.web #toast .t-msg { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
+  body.web .sync-line.off::after { content: "›"; }
+  body.web .hdr .sr-actions { margin-left: 0 !important; padding-left: 0; }
+  body.web .tagbar { scrollbar-width: none; } body.web .tagbar::-webkit-scrollbar { display: none; }
+}

@@ -1241,3 +1241,7 @@ body.touch-dragging .task { transition: transform .2s var(--ease-out); }
 body.touch-dragging .task.drop-before { transform: translateY(10px); }
 body.touch-dragging .task.drop-after { transform: translateY(-10px); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; } }
+/* Repeating: the "select, then" hint on its own line, the buttons together under it */
+.hdr .bulk { justify-content: flex-start; gap: 6px 8px; }
+.hdr .bulk > * { flex: none !important; margin: 0 !important; width: auto !important; }
+.hdr .bulk > .faint { flex-basis: 100% !important; }
